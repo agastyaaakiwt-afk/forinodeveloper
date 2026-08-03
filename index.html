@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORINO Developers | Learn, Build, Innovate, Lead</title>
+    <meta name="description" content="FORINO Developers Private Limited is an Industry-Oriented Learning, Internship, Research, Development, Project, Innovation, and Training Organization.">
+    
+    <!-- Google Fonts: Inter (ui) and Space Grotesk (futuristic headers) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Shared Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Chart.js for beautiful dashboard visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Canvas for 3D/2D particle background -->
+    <canvas id="cyber-canvas"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo-text" id="nav-logo" onclick="showView('home')">
+                FORINO<span class="logo-dot"></span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link active" onclick="showView('home')">Home</a>
+                <a href="#ecosystem" class="nav-link" onclick="scrollToId('ecosystem')">Ecosystem</a>
+                <a href="#internships" class="nav-link" onclick="scrollToId('internships')">Internships</a>
+                <a href="#courses" class="nav-link" onclick="scrollToId('courses')">Courses</a>
+                <a href="#projects" class="nav-link" onclick="scrollToId('projects')">Projects</a>
+                <a href="#research" class="nav-link" onclick="scrollToId('research')">R&D</a>
+                <a href="#portals" class="nav-btn" onclick="showView('portals')">Portal Cockpit</a>
+            </nav>
+
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <button class="drawer-close" id="drawer-close"><i data-lucide="x"></i></button>
+        <div class="drawer-links">
+            <a href="#home" class="drawer-link" onclick="showView('home')">Home</a>
+            <a href="#ecosystem" class="drawer-link" onclick="scrollToId('ecosystem')">Ecosystem</a>
+            <a href="#internships" class="drawer-link" onclick="scrollToId('internships')">Internships</a>
+            <a href="#courses" class="drawer-link" onclick="scrollToId('courses')">Courses</a>
+            <a href="#projects" class="drawer-link" onclick="scrollToId('projects')">Projects</a>
+            <a href="#research" class="drawer-link" onclick="scrollToId('research')">R&D</a>
+            <a href="#portals" class="drawer-link portal-highlight" onclick="showView('portals')">Portal Cockpit</a>
+        </div>
+    </div>
+
+    <!-- Announcement Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker-title">ANNOUNCEMENTS:</div>
+        <div class="ticker">
+            <div class="ticker-item">💡 New Course: Advanced AI & Deep Learning Pathway is now open for registrations.</div>
+            <div class="ticker-item">🚀 Summer 2026 Internship applications are now being processed for Software & AI batches.</div>
+            <div class="ticker-item">🎓 R&D Team published a new research paper in IEEE: "Distributed Edge Intelligence in IoT Clusters".</div>
+            <div class="ticker-item">🤝 Partnered with 10+ new Engineering Colleges for Innovation Lab setups this semester.</div>
+            <div class="ticker-item">🏢 Placement Drive: 15+ companies recruiting directly from current Batch-D projects.</div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MAIN LANDING VIEW CONTAINER
+         ========================================== -->
+    <main id="landing-view" class="view-section active">
+        <!-- 1. Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-grid-overlay"></div>
+            <div class="hero-content">
+                <div class="badge-outline animate-fade-in"><span class="pulse-dot"></span> NEXT-GENERATION LEARNING GATEWAY</div>
+                <h1 class="hero-headline">Learn. Build.<br>Innovate. Lead.</h1>
+                <p class="hero-subheadline typing-text" data-type-speed="25">Industry Internships, Professional Courses, Real-World Projects, Research & Development, and Career Transformation — All Under One Platform.</p>
+                <div class="hero-ctas">
+                    <button class="btn btn-glowing" onclick="showView('portals')">Start Your Journey <i data-lucide="arrow-right"></i></button>
+                    <button class="btn btn-outline" onclick="scrollToId('internships')">Explore Programs</button>
+                </div>
+                
+                <!-- Counter Badges -->
+                <div class="hero-counters-grid">
+                    <div class="counter-box">
+                        <div class="counter-val" data-target="12500">0</div>
+                        <div class="counter-lbl">Students Trained</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-val" data-target="480">0</div>
+                        <div class="counter-lbl">Projects Completed</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-val" data-target="95">0</div>
+                        <div class="counter-lbl">Industry Partners</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-val" data-target="32">0</div>
+                        <div class="counter-lbl">Research Initiatives</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-val" data-target="60">0</div>
+                        <div class="counter-lbl">Colleges Collaborated</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. FORINO Ecosystem Section -->
+        <section class="section-container" id="ecosystem">
+            <div class="section-header">
+                <span class="hud-tag">System Blueprints</span>
+                <h2>The FORINO Ecosystem</h2>
+                <p>Interactive model showing how our academic training maps into real-world industry output.</p>
+            </div>
+            
+            <div class="ecosystem-layout">
+                <!-- SVG Interactive Node Network -->
+                <div class="ecosystem-canvas-box">
+                    <svg viewBox="0 0 800 500" class="ecosystem-svg">
+                        <!-- Connection Links -->
+                        <line x1="400" y1="250" x2="150" y2="120" class="eco-line" />
+                        <line x1="400" y1="250" x2="400" y2="80" class="eco-line" />
+                        <line x1="400" y1="250" x2="650" y2="120" class="eco-line" />
+                        <line x1="400" y1="250" x2="650" y2="380" class="eco-line" />
+                        <line x1="400" y1="250" x2="400" y2="420" class="eco-line" />
+                        <line x1="400" y1="250" x2="150" y2="380" class="eco-line" />
+                        <line x1="150" y1="120" x2="400" y2="80" class="eco-line" />
+                        <line x1="400" y1="80" x2="650" y2="120" class="eco-line" />
+                        <line x1="650" y1="120" x2="650" y2="380" class="eco-line" />
+                        <line x1="650" y1="380" x2="400" y2="420" class="eco-line" />
+                        <line x1="400" y1="420" x2="150" y2="380" class="eco-line" />
+                        <line x1="150" y1="380" x2="150" y2="120" class="eco-line" />
+
+                        <!-- Core Center Node -->
+                        <g class="eco-node core" data-info="core">
+                            <circle cx="400" cy="250" r="45" />
+                            <text x="400" y="254" text-anchor="middle">FORINO</text>
+                        </g>
+
+                        <!-- Outer Nodes -->
+                        <g class="eco-node" data-info="internships">
+                            <circle cx="150" cy="120" r="32" />
+                            <text x="150" y="124" text-anchor="middle">Internships</text>
+                        </g>
+                        <g class="eco-node" data-info="courses">
+                            <circle cx="400" cy="80" r="32" />
+                            <text x="400" y="84" text-anchor="middle">Courses</text>
+                        </g>
+                        <g class="eco-node" data-info="projects">
+                            <circle cx="650" cy="120" r="32" />
+                            <text x="650" y="124" text-anchor="middle">Projects</text>
+                        </g>
+                        <g class="eco-node" data-info="research">
+                            <circle cx="650" cy="380" r="32" />
+                            <text x="650" y="384" text-anchor="middle">Research</text>
+                        </g>
+                        <g class="eco-node" data-info="innovation">
+                            <circle cx="400" cy="420" r="32" />
+                            <text x="400" y="424" text-anchor="middle">Innovation</text>
+                        </g>
+                        <g class="eco-node" data-info="placements">
+                            <circle cx="150" cy="380" r="32" />
+                            <text x="150" y="384" text-anchor="middle">Placements</text>
+                        </g>
+                    </svg>
+                </div>
+                
+                <!-- Dynamic Info Card -->
+                <div class="ecosystem-info-card glass-panel" id="eco-info-display">
+                    <h3>Interactive Nodes</h3>
+                    <p>Hover over any ecosystem node to analyze its performance parameters, operational pipelines, and collaborative matrices.</p>
+                    <div class="hud-stats-small">
+                        <span>Node Status: <strong style="color:var(--accent);">ONLINE</strong></span>
+                        <span>Bandwidth: <strong>99.4 Gb/s</strong></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Internship Programs -->
+        <section class="section-container" id="internships">
+            <div class="section-header">
+                <span class="hud-tag">Bridge the Skill Gap</span>
+                <h2>Professional Internship Tracks</h2>
+                <p>Structured, industry-approved training modules that offer direct project mentorship and placement pathways.</p>
+            </div>
+            
+            <div class="cards-grid" id="internships-grid">
+                <!-- Data will be loaded dynamically via JS for software, ai, data science, cyber, cloud, etc. -->
+            </div>
+        </section>
+
+        <!-- 4. Professional Courses Pathway -->
+        <section class="section-container" id="courses">
+            <div class="section-header">
+                <span class="hud-tag">Learning Pathways</span>
+                <h2>Skill Development Courses</h2>
+                <p>Comprehensive curricula progressive from foundation levels to senior expert systems architect.</p>
+            </div>
+            
+            <!-- Course Level Tabs -->
+            <div class="filter-bar courses-filter-bar">
+                <button class="filter-btn active" onclick="filterCourses('beginner')">Beginner</button>
+                <button class="filter-btn" onclick="filterCourses('intermediate')">Intermediate</button>
+                <button class="filter-btn" onclick="filterCourses('advanced')">Advanced</button>
+                <button class="filter-btn" onclick="filterCourses('expert')">Expert</button>
+            </div>
+            
+            <!-- Courses Display Grid -->
+            <div class="courses-catalog-grid" id="courses-catalog-grid">
+                <!-- Injected dynamically via app.js -->
+            </div>
+        </section>
+
+        <!-- 5. Academic & Industry Projects -->
+        <section class="section-container" id="projects">
+            <div class="section-header">
+                <span class="hud-tag">Project Registry</span>
+                <h2>Academic & Industry Projects</h2>
+                <p>Explore production-grade blueprints built by our interns and deployed across partner institutions.</p>
+            </div>
+
+            <!-- Project Filters -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="ai">AI & Data Science</button>
+                <button class="filter-btn" data-filter="web">Web & Cloud</button>
+                <button class="filter-btn" data-filter="embedded">IoT & Embedded</button>
+                <button class="filter-btn" data-filter="research">Research</button>
+            </div>
+
+            <div class="projects-gallery" id="projects-gallery">
+                <!-- Dynamically loaded project cards -->
+            </div>
+        </section>
+
+        <!-- 6. Research & Development Center -->
+        <section class="section-container" id="research">
+            <div class="section-header">
+                <span class="hud-tag">R&D Lab Suite</span>
+                <h2>Research & Development Center</h2>
+                <p>Exploring futuristic systems, peer-reviewed engineering papers, and experimental computational paradigms.</p>
+            </div>
+            
+            <div class="rd-layout-grid">
+                <!-- Active research list -->
+                <div class="rd-papers glass-panel">
+                    <h3>Published Work & Prototypes</h3>
+                    <div class="paper-item">
+                        <div class="paper-meta">IEEE // JULY 2026</div>
+                        <h4>Edge Node Optimization using Genetic Scheduling Algorithms</h4>
+                        <p>Addresses packet congestion in multi-layered sensor arrays using heuristics running at edge nodes.</p>
+                        <a href="#" class="pdf-link"><i data-lucide="file-text"></i> Download Manuscript (PDF)</a>
+                    </div>
+                    <div class="paper-item">
+                        <div class="paper-meta">IJCSIS // APR 2026</div>
+                        <h4>Decoupled Database Balancers in High Concurrency Portals</h4>
+                        <p>A study based on our BCU Guest Faculty Portal deployment to minimize index collision during high workloads.</p>
+                        <a href="#" class="pdf-link"><i data-lucide="file-text"></i> Download Manuscript (PDF)</a>
+                    </div>
+                </div>
+
+                <!-- Interactive Innovation Lab console terminal -->
+                <div class="innovation-lab-terminal glass-panel">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span class="t-red"></span>
+                            <span class="t-yellow"></span>
+                            <span class="t-green"></span>
+                        </div>
+                        <span class="terminal-title">FORINO Innovation Lab Shell v2.4</span>
+                    </div>
+                    <div class="terminal-body" id="lab-terminal-output">
+                        <p class="term-green">System initialization complete.</p>
+                        <p class="term-muted">Type "help" to view available experimental nodes or run simulation triggers.</p>
+                    </div>
+                    <div class="terminal-input-row">
+                        <span class="term-prompt">forino@guest:~$</span>
+                        <input type="text" id="terminal-input" placeholder="Type command here...">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Collaborations & Partnerships -->
+        <section class="section-container">
+            <div class="section-header">
+                <span class="hud-tag">Global Matrix</span>
+                <h2>Institution & Corporate Network</h2>
+                <p>We work directly with prominent academic bodies and corporations to build lab environments and student support modules.</p>
+            </div>
+
+            <!-- Sleek Logo Matrix Grid -->
+            <div class="logo-matrix-grid">
+                <div class="logo-matrix-card glass-panel">
+                    <div class="matrix-logo-icon">🏫</div>
+                    <h4>Dr. Manmohan Singh BCU</h4>
+                    <span>Governance Portal Partner</span>
+                </div>
+                <div class="logo-matrix-card glass-panel">
+                    <div class="matrix-logo-icon">🏢</div>
+                    <h4>Intel Innovation Hub</h4>
+                    <span>Workstations Partner</span>
+                </div>
+                <div class="logo-matrix-card glass-panel">
+                    <div class="matrix-logo-icon">🏫</div>
+                    <h4>VTU Tech Cluster</h4>
+                    <span>Academic Curriculum Partner</span>
+                </div>
+                <div class="logo-matrix-card glass-panel">
+                    <div class="matrix-logo-icon">🏢</div>
+                    <h4>Tech Mahindra Solutions</h4>
+                    <span>Industry Internship Partner</span>
+                </div>
+            </div>
+
+            <!-- Interactive Collaboration Pathway & Audit Console -->
+            <div class="map-console-layout">
+                <!-- Left: Integration Timeline Pathway -->
+                <div class="integration-timeline-panel glass-panel">
+                    <h3>Academic & Corporate Integration Pathway</h3>
+                    <p style="margin-bottom: 20px;">Select a phase below to audit the operational milestones of our college and industry partnerships.</p>
+                    
+                    <div class="integration-steps-list">
+                        <div class="integration-step-row active" onclick="selectIntegrationPhase('init')">
+                            <div class="step-num">01</div>
+                            <div class="step-info">
+                                <h4>Node Initialization</h4>
+                                <span>Lab configurations & Workstation setups</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="step-chevron" style="width:18px;"></i>
+                        </div>
+                        <div class="integration-step-row" onclick="selectIntegrationPhase('align')">
+                            <div class="step-num">02</div>
+                            <div class="step-info">
+                                <h4>Syllabus Alignment</h4>
+                                <span>LMS sync & trainer allocation</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="step-chevron" style="width:18px;"></i>
+                        </div>
+                        <div class="integration-step-row" onclick="selectIntegrationPhase('sandbox')">
+                            <div class="step-num">03</div>
+                            <div class="step-info">
+                                <h4>Sandbox Prototyping</h4>
+                                <span>Building production projects (e.g., BCU Portal)</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="step-chevron" style="width:18px;"></i>
+                        </div>
+                        <div class="integration-step-row" onclick="selectIntegrationPhase('dispatch')">
+                            <div class="step-num">04</div>
+                            <div class="step-info">
+                                <h4>Placement Dispatch</h4>
+                                <span>Corporate hiring drives & placement verify</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="step-chevron" style="width:18px;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Audit Console Detail Box -->
+                <div class="console-panel glass-panel" id="integration-phase-details">
+                    <!-- Loaded dynamically via selectIntegrationPhase in app.js -->
+                    <h3>Phase Audit Telemetry</h3>
+                    <p>Select a pathway milestone to inspect system parameters.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Industry Solutions -->
+        <section class="section-container">
+            <div class="section-header">
+                <span class="hud-tag">Enterprise Architecture</span>
+                <h2>FORINO Industrial Solutions</h2>
+                <p>We craft secure administrative nodes, specialized data layers, and automation dashboards for external businesses.</p>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card glass-panel">
+                    <div class="sol-icon"><i data-lucide="layers"></i></div>
+                    <h3>University ERP Gateways</h3>
+                    <p>Highly secure portals supporting double-entry grade audits, student identity validations, and administrative portals.</p>
+                </div>
+                <div class="solution-card glass-panel">
+                    <div class="sol-icon"><i data-lucide="cpu"></i></div>
+                    <h3>AI Solutions & Automation</h3>
+                    <p>Custom pipeline builders generating automated analytical PDF sheets, automated system updates, and vector databases.</p>
+                </div>
+                <div class="solution-card glass-panel">
+                    <div class="sol-icon"><i data-lucide="database"></i></div>
+                    <h3>Telemetry Clusters</h3>
+                    <p>Asynchronous database queues supporting high-volume uploads, indexing optimizations, and query monitoring.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Success Stories -->
+        <section class="section-container" style="max-width: 100%; overflow: hidden; padding-left: 0; padding-right: 0;">
+            <div class="section-header" style="padding-left: 5%; padding-right: 5%;">
+                <span class="hud-tag">Ecosystem Network</span>
+                <h2>Ecosystem Success Chronicles</h2>
+                <p>Read about verified outcomes and feedback from students, teachers, principals, parents, vice chancellors, tech partners, and directors.</p>
+            </div>
+
+            <div class="testimonial-marquee-wrapper">
+                <div class="testimonial-track" id="testimonial-track">
+                    <!-- Injected dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Call To Action -->
+        <section class="final-cta-section">
+            <div class="cta-mesh-overlay"></div>
+            <div class="cta-inner">
+                <h2>Your Future Starts With Real Experience.</h2>
+                <p class="typing-text" data-type-speed="25">Register inside the Portal Cockpit to apply for active internships, join certification courses, or trigger research projects.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-glowing" onclick="showView('portals')">Apply Internship</button>
+                    <button class="btn btn-outline" onclick="showView('portals')">Join Course</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer-bar">
+            <div class="footer-inner">
+                <span class="footer-logo">FORINO<span class="logo-dot"></span></span>
+                <span class="footer-copy">&copy; 2026 FORINO Developers Private Limited. All Rights Reserved.</span>
+                <div class="footer-meta">HQ Node: Bengaluru, India // SECURE SYSTEM GATEWAY</div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ==========================================
+         PORTAL VIEWS COCKPIT CONTAINER
+         ========================================== -->
+    <main id="portal-view" class="view-section">
+        <div class="portal-cockpit-layout">
+            
+            <!-- Sidebar Navigation panel for active portal roles -->
+            <div class="portal-sidebar glass-panel">
+                <div class="sidebar-brand">
+                    <span>FORINO Cockpit</span>
+                    <span class="sidebar-status-tag">SECURED ACCESS</span>
+                </div>
+
+                <div class="active-user-hud" id="active-user-hud">
+                    <i data-lucide="user-check"></i>
+                    <div>
+                        <div id="hud-user-name">Guest Mode</div>
+                        <div id="hud-user-role" class="hud-role-badge">No Role Selected</div>
+                    </div>
+                </div>
+
+                <!-- Navigation link groups to toggle portals or switch accounts -->
+                <div class="sidebar-links-group">
+                    <div class="sidebar-header-lbl">ACTIVE PORTAL PANELS</div>
+                    <button class="sidebar-tab-link active" onclick="switchPortalTab('dashboard')"><i data-lucide="layout-dashboard"></i> Dashboard</button>
+                    
+                    <!-- Student specific tabs -->
+                    <div class="role-specific-tabs student-only">
+                        <button class="sidebar-tab-link" onclick="switchPortalTab('lms')"><i data-lucide="graduation-cap"></i> LMS Classes</button>
+                        <button class="sidebar-tab-link" onclick="switchPortalTab('erp')"><i data-lucide="database"></i> ERP Logs</button>
+                        <button class="sidebar-tab-link" onclick="switchPortalTab('ai-advisor')"><i data-lucide="brain"></i> AI Assistant</button>
+                    </div>
+
+                    <!-- Trainer specific tabs -->
+                    <div class="role-specific-tabs trainer-only">
+                        <button class="sidebar-tab-link" onclick="switchPortalTab('trainer-batches')"><i data-lucide="users"></i> Manage Batches</button>
+                        <button class="sidebar-tab-link" onclick="switchPortalTab('trainer-grades')"><i data-lucide="award"></i> Grade Portal</button>
+                    </div>
+
+                    <!-- College specific tabs -->
+                    <div class="role-specific-tabs college-only">
+                        <button class="sidebar-tab-link" onclick="switchPortalTab('college-stats')"><i data-lucide="bar-chart-3"></i> College Stats</button>
+                    </div>
+
+                    <!-- Manager specific tabs -->
+                    <div class="role-specific-tabs manager-only">
+                        <button class="sidebar-tab-link" onclick="switchPortalTab('manager-approvals')"><i data-lucide="check-square"></i> Review Queue</button>
+                        <button class="sidebar-tab-link" onclick="switchPortalTab('manager-batches')"><i data-lucide="plus-circle"></i> Create Batches</button>
+                    </div>
+
+                    <!-- Director specific tabs -->
+                    <div class="role-specific-tabs director-only">
+                        <button class="sidebar-tab-link" onclick="switchPortalTab('director-telemetry')"><i data-lucide="activity"></i> System Telemetry</button>
+                        <button class="sidebar-tab-link" onclick="switchPortalTab('director-audit')"><i data-lucide="terminal"></i> Audit Registry</button>
+                    </div>
+
+                    <div class="sidebar-header-lbl" style="margin-top:20px;">GATEWAY CONTROLS</div>
+                    <button class="sidebar-tab-link" id="role-selector-trigger" onclick="switchPortalTab('auth')"><i data-lucide="refresh-cw"></i> Switch Role</button>
+                    <button class="sidebar-tab-link" id="portal-exit-btn" onclick="showView('home')"><i data-lucide="arrow-left-circle"></i> Back to Home</button>
+                </div>
+            </div>
+
+            <!-- Portal Central Workspace -->
+            <div class="portal-main-area">
+                
+                <!-- Tab 1: Auth Screen (Role selection, Signin simulation) -->
+                <div class="portal-tab-content active" id="tab-auth">
+                    <div class="auth-panel-wrapper">
+                        <div class="auth-card glass-panel">
+                            <h2>Select Access Gateway</h2>
+                            <p>Select your operational role below. The system automatically initializes mock state environments for that role.</p>
+                            
+                            <div class="role-buttons-grid">
+                                <button class="role-btn-card" onclick="authenticateAs('student')">
+                                    <div class="role-card-icon"><i data-lucide="book-open"></i></div>
+                                    <span class="role-card-title">Student Portal</span>
+                                    <span class="role-card-desc">LMS, Assignments, Fee Payments & AI advisor.</span>
+                                </button>
+                                <button class="role-btn-card" onclick="authenticateAs('trainer')">
+                                    <div class="role-card-icon"><i data-lucide="briefcase"></i></div>
+                                    <span class="role-card-title">Trainer Portal</span>
+                                    <span class="role-card-desc">Create quizzes, grade uploads & track attendance.</span>
+                                </button>
+                                <button class="role-btn-card" onclick="authenticateAs('college')">
+                                    <div class="role-card-icon"><i data-lucide="building"></i></div>
+                                    <span class="role-card-title">College Portal</span>
+                                    <span class="role-card-desc">View student progress records & placement stats.</span>
+                                </button>
+                                <button class="role-btn-card" onclick="authenticateAs('manager')">
+                                    <div class="role-card-icon"><i data-lucide="check-square"></i></div>
+                                    <span class="role-card-title">Manager Portal</span>
+                                    <span class="role-card-desc">Approve fees applications & allocate batches.</span>
+                                </button>
+                                <button class="role-btn-card" onclick="authenticateAs('director')">
+                                    <div class="role-card-icon"><i data-lucide="shield-alert"></i></div>
+                                    <span class="role-card-title">Director Node</span>
+                                    <span class="role-card-desc">Full analytics console, revenue indexes & security logs.</span>
+                                </button>
+                            </div>
+
+                            <!-- Optional Credentials Simulation Drawer -->
+                            <div class="secure-log-simulation">
+                                <div class="hud-stats-small">
+                                    <span>Auth Token: <strong class="term-green" id="jwt-indicator">JWT_EXPIRED</strong></span>
+                                    <span>2FA Status: <strong class="term-green">MOCK_ACTIVE</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Dashboard (Dynamic dashboard based on selected role) -->
+                <div class="portal-tab-content" id="tab-dashboard">
+                    
+                    <!-- STUDENT DASHBOARD -->
+                    <div class="dashboard-segment student-only-view">
+                        <div class="dashboard-header-flex">
+                            <div>
+                                <h2>Student Command Center</h2>
+                                <p>Welcome back, <span id="student-name-display" style="color:var(--primary); font-weight:bold;">Student</span>. Access active courses, file logs, and review evaluations.</p>
+                            </div>
+                            <!-- Simple user info -->
+                            <div class="hud-stats-small">
+                                <span>Batch: <strong id="student-batch-display">Not Assigned</strong></span>
+                                <span>Registration ID: <strong>FOR-2026-9932</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Grid representing stats trackers -->
+                        <div class="dashboard-stats-row">
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Attendance Score</span>
+                                <div class="attendance-circle-wrapper">
+                                    <!-- Dynamic SVG circle loader for attendance -->
+                                    <svg viewBox="0 0 36 36" class="circular-chart">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="circle" stroke-dasharray="88, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <text x="18" y="20.35" class="percentage">88%</text>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Completed Lessons</span>
+                                <div class="hud-huge-number">12 / 16</div>
+                                <span class="stat-hud-sub">LMS Module Progress</span>
+                            </div>
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Quiz Average</span>
+                                <div class="hud-huge-number">92%</div>
+                                <span class="stat-hud-sub">Based on 4 assignments</span>
+                            </div>
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Active Applications</span>
+                                <div class="hud-huge-number" id="application-status-count">0</div>
+                                <span class="stat-hud-sub" id="application-status-lbl">No current enrollments</span>
+                            </div>
+                        </div>
+
+                        <!-- Active Program Selector (If student is new or wants to apply) -->
+                        <div class="portal-card-large glass-panel" style="margin-top: 30px;">
+                            <h3>Apply for Internships & Professional Programs</h3>
+                            <p>Enroll in a specialization block below to activate your LMS modules and trainer assignments.</p>
+                            <div class="program-application-list">
+                                <div class="program-app-row">
+                                    <div>
+                                        <h4>Software Development Internship</h4>
+                                        <span class="program-cost-tag">₹4,999 + GST</span>
+                                    </div>
+                                    <button class="btn btn-glowing btn-small" onclick="initiatePayment('Software Development Internship', 4999)">Apply & Pay</button>
+                                </div>
+                                <div class="program-app-row">
+                                    <div>
+                                        <h4>Artificial Intelligence Course</h4>
+                                        <span class="program-cost-tag">₹8,999 + GST</span>
+                                    </div>
+                                    <button class="btn btn-glowing btn-small" onclick="initiatePayment('Artificial Intelligence Course', 8999)">Apply & Pay</button>
+                                </div>
+                                <div class="program-app-row">
+                                    <div>
+                                        <h4>Full Stack Development Pathway</h4>
+                                        <span class="program-cost-tag">₹6,999 + GST</span>
+                                    </div>
+                                    <button class="btn btn-glowing btn-small" onclick="initiatePayment('Full Stack Development Pathway', 6999)">Apply & Pay</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TRAINER DASHBOARD -->
+                    <div class="dashboard-segment trainer-only-view">
+                        <h2>Trainer Batch Operations</h2>
+                        <p>Evaluate submitted source codes, schedule webinars, and log attendance vectors.</p>
+                        
+                        <div class="dashboard-stats-row">
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Active Batches</span>
+                                <div class="hud-huge-number" id="trainer-batches-count">2</div>
+                            </div>
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Total Students</span>
+                                <div class="hud-huge-number" id="trainer-students-count">48</div>
+                            </div>
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Pending Gradings</span>
+                                <div class="hud-huge-number" id="trainer-pending-grades">5</div>
+                            </div>
+                        </div>
+
+                        <div class="portal-card-large glass-panel" style="margin-top: 30px;">
+                            <h3>Your Assigned Batches</h3>
+                            <div class="table-responsive">
+                                <table class="telemetry-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Batch ID</th>
+                                            <th>Program</th>
+                                            <th>Schedule</th>
+                                            <th>Strength</th>
+                                            <th>System Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="trainer-batches-table-body">
+                                        <!-- Data loaded via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COLLEGE DASHBOARD -->
+                    <div class="dashboard-segment college-only-view">
+                        <h2>Institution Analytics Terminal</h2>
+                        <p>Track internship completion scores, certificates validity, and hiring indexes for registered students.</p>
+                        
+                        <div class="dashboard-stats-row">
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Total Enrolled Nodes</span>
+                                <div class="hud-huge-number">120</div>
+                            </div>
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Active Internships</span>
+                                <div class="hud-huge-number">85</div>
+                            </div>
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Verified Graduates</span>
+                                <div class="hud-huge-number">34</div>
+                            </div>
+                        </div>
+
+                        <div class="portal-card-large glass-panel" style="margin-top: 30px;">
+                            <h3>University Placement Telemetry</h3>
+                            <div class="chart-container-hud">
+                                <canvas id="college-placement-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MANAGER DASHBOARD -->
+                    <div class="dashboard-segment manager-only-view">
+                        <h2>Manager Operations Board</h2>
+                        <p>Verify registration fee payments, confirm credentials authenticity, and create batch cohorts.</p>
+                        
+                        <div class="dashboard-stats-row">
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Pending Applications</span>
+                                <div class="hud-huge-number" id="manager-pending-count">0</div>
+                            </div>
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Allocated Batches</span>
+                                <div class="hud-huge-number" id="manager-batches-count-val">12</div>
+                            </div>
+                        </div>
+
+                        <div class="portal-card-large glass-panel" style="margin-top:30px;">
+                            <h3>Application Verification Queue</h3>
+                            <p>Verify bank reference hashes, confirm program availability, and grant access to portal pathways.</p>
+                            <div class="table-responsive">
+                                <table class="telemetry-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Applicant ID</th>
+                                            <th>Name</th>
+                                            <th>Applied Program</th>
+                                            <th>Fee Reference</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="manager-pending-table-body">
+                                        <!-- Loaded dynamically via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DIRECTOR DASHBOARD -->
+                    <div class="dashboard-segment director-only-view">
+                        <h2>Director Node Command</h2>
+                        <p>Global dashboard reflecting revenues, student enrollment statistics, and real-time security events logs.</p>
+                        
+                        <div class="dashboard-stats-row">
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Total Enrolled Users</span>
+                                <div class="hud-huge-number" id="director-total-students">4,821</div>
+                            </div>
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Simulated Revenue</span>
+                                <div class="hud-huge-number" id="director-total-revenue">₹18,52,500</div>
+                            </div>
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">System Node Latency</span>
+                                <div class="hud-huge-number">12 ms</div>
+                            </div>
+                        </div>
+
+                        <div class="director-charts-grid" style="margin-top: 30px;">
+                            <div class="glass-panel">
+                                <h3>Revenue Vectors (GST Matrix)</h3>
+                                <div class="chart-container-hud">
+                                    <canvas id="director-revenue-chart"></canvas>
+                                </div>
+                            </div>
+                            <div class="glass-panel">
+                                <h3>Active Specialization Distribution</h3>
+                                <div class="chart-container-hud">
+                                    <canvas id="director-enrollment-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Tab 3: LMS (For students only) -->
+                <div class="portal-tab-content" id="tab-lms">
+                    <div class="lms-layout">
+                        <!-- Left pane: syllabus modules navigation -->
+                        <div class="lms-syllabus glass-panel">
+                            <h3>Course Modules</h3>
+                            <div class="syllabus-list" id="lms-syllabus-list">
+                                <!-- Loaded dynamically via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Right pane: Active video lesson & Quiz section -->
+                        <div class="lms-workspace">
+                            <div class="lms-lesson-view glass-panel">
+                                <div class="video-placeholder" id="video-box">
+                                    <i data-lucide="video" class="placeholder-icon"></i>
+                                    <div class="video-play-overlay">
+                                        <button class="play-btn" onclick="startVideoMock()"><i data-lucide="play"></i> Play Lesson</button>
+                                    </div>
+                                    <div class="video-details-hud">
+                                        <span id="video-title">Module 01: Systems Programming Introduction</span>
+                                        <span id="video-duration">18:42</span>
+                                    </div>
+                                </div>
+                                <h3 id="lesson-h3" style="margin-top: 20px;">Introduction to Systems Nodes & Compilers</h3>
+                                <p id="lesson-p">This module covers initial system layout strategies, decoupled environment setups, and configuration settings in enterprise apps.</p>
+                            </div>
+
+                            <!-- Quizzes & Assignment Upload Widget -->
+                            <div class="lms-interactive-widget glass-panel" style="margin-top: 20px;">
+                                <h3>Assessment Dashboard</h3>
+                                <div class="quiz-block" id="quiz-block">
+                                    <p class="quiz-question" id="quiz-q">Question: What is a key indicator of load failure in memory caches?</p>
+                                    <div class="quiz-options">
+                                        <button class="btn btn-outline" onclick="selectQuizAnswer(this, false)">Index collisions</button>
+                                        <button class="btn btn-outline" onclick="selectQuizAnswer(this, true)">Telemetry spikes</button>
+                                        <button class="btn btn-outline" onclick="selectQuizAnswer(this, false)">Container routing delays</button>
+                                    </div>
+                                    <div id="quiz-feedback" style="margin-top:10px; font-weight:bold;"></div>
+                                </div>
+
+                                <div class="assignment-upload-block" style="border-top:1px solid rgba(255,255,255,0.1); margin-top:20px; padding-top:20px;">
+                                    <h4>Submit Assignment Source Code</h4>
+                                    <p>Select your compiled code (Python/JS) and submit it for evaluation.</p>
+                                    <div class="upload-dropzone" id="assignment-dropzone">
+                                        <i data-lucide="upload-cloud"></i>
+                                        <span>Click to browse code file (.py, .js)</span>
+                                        <input type="file" id="assignment-file-input" style="display:none;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: ERP (For students only) -->
+                <div class="portal-tab-content" id="tab-erp">
+                    <div class="erp-layout glass-panel">
+                        <h2>ERP Student Academic Ledger</h2>
+                        <p>Complete operational log detailing system attendance, exam marks, and verified certificates.</p>
+                        
+                        <div class="erp-grids">
+                            <!-- Left: Performance Ledger -->
+                            <div class="erp-ledger">
+                                <h3>Academic Registry Metrics</h3>
+                                <div class="table-responsive">
+                                    <table class="telemetry-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Course Unit</th>
+                                                <th>Code</th>
+                                                <th>Marks Secured</th>
+                                                <th>Audit Date</th>
+                                                <th>Verification status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Foundation Programming</td>
+                                                <td>CS-101</td>
+                                                <td>92 / 100</td>
+                                                <td>2026-06-15</td>
+                                                <td><span class="term-green">VERIFIED</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Decoupled Database Engineering</td>
+                                                <td>CS-104</td>
+                                                <td>88 / 100</td>
+                                                <td>2026-07-02</td>
+                                                <td><span class="term-green">VERIFIED</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Advanced AI Specialization</td>
+                                                <td>AI-302</td>
+                                                <td>Pending</td>
+                                                <td>--</td>
+                                                <td style="color:var(--primary)">IN PROGRESS</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Right: Certificate and documents download zone -->
+                            <div class="erp-downloads">
+                                <h3>Verification Certificates</h3>
+                                <p>Unlock your professional training certificates once the program parameters are checked by trainers.</p>
+                                <div class="certificate-download-card disabled" id="cert-box">
+                                    <div class="cert-icon"><i data-lucide="award"></i></div>
+                                    <div class="cert-details">
+                                        <h4>Software Engineering Specialization Certificate</h4>
+                                        <p id="cert-status-lbl">Locked. Completion parameters pending.</p>
+                                    </div>
+                                    <button class="btn btn-outline btn-small" id="cert-download-btn" disabled onclick="downloadMockCert()"><i data-lucide="download"></i> Download</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 5: AI Advisor Widget -->
+                <div class="portal-tab-content" id="tab-ai-advisor">
+                    <div class="ai-hub-grid">
+                        
+                        <!-- AI Career Advisor Chat -->
+                        <div class="ai-panel-box glass-panel">
+                            <h3><i data-lucide="brain"></i> AI Career Advisor</h3>
+                            <p>Ask our semantic network for career transformation paths, stack advice, or placement strategies.</p>
+                            
+                            <div class="ai-chat-window" id="ai-chat-window">
+                                <div class="ai-chat-msg system">
+                                    <strong>AI Core Advisor:</strong> Welcome! I am your AI career advisor. Ask me which program is best for you or how to prepare for interviews in software/AI.
+                                </div>
+                            </div>
+                            <div class="ai-chat-input-row">
+                                <input type="text" id="ai-chat-input" placeholder="Ask AI Advisor...">
+                                <button class="btn btn-glowing btn-small" onclick="sendAiChatMessage()">Send</button>
+                            </div>
+                        </div>
+
+                        <!-- AI Resume Analyzer & Interview Prep -->
+                        <div class="ai-panel-box glass-panel">
+                            <h3><i data-lucide="sparkles"></i> AI Engineering Suite</h3>
+                            
+                            <!-- Resume Analyzer widget -->
+                            <div class="resume-analyzer-widget">
+                                <h4>AI Resume Analyzer</h4>
+                                <p>Drop your developer resume below to receive automated index suggestions and optimization hints.</p>
+                                <div class="resume-dropzone" onclick="triggerResumeScan()">
+                                    <i data-lucide="scan-face"></i>
+                                    <span>Select Resume Profile</span>
+                                </div>
+                                <div id="resume-scan-result" class="scan-result-hud" style="display:none;">
+                                    <!-- Scanning output -->
+                                </div>
+                            </div>
+
+                            <!-- Mock Interview Prep -->
+                            <div class="interview-prep-widget" style="border-top:1px solid rgba(255,255,255,0.1); margin-top:20px; padding-top:20px;">
+                                <h4>AI Interview Preparation</h4>
+                                <p>Practice interactive technical interview questions with our automated trainer node.</p>
+                                <div class="interview-box">
+                                    <div class="question-display" id="interview-question">Q: How does a Transformer model manage long-range sequence dependencies differently from LSTMs?</div>
+                                    <textarea id="interview-answer" placeholder="Type your answer here..." rows="3"></textarea>
+                                    <button class="btn btn-outline btn-small" style="margin-top:10px;" onclick="evaluateInterviewAnswer()">Submit Answer for Analysis</button>
+                                    <div id="interview-feedback" class="scan-result-hud" style="display:none;"></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Tab 6: Trainer Batches -->
+                <div class="portal-tab-content" id="tab-trainer-batches">
+                    <div class="glass-panel">
+                        <h2>Batch Allocation Systems</h2>
+                        <p>Upload slide files, reference notes, and code repositories to your allocated batches.</p>
+                        
+                        <div class="batch-uploader-layout" style="margin-top:20px;">
+                            <form id="trainer-upload-form" class="paper-form" onsubmit="handleTrainerUpload(event)">
+                                <div class="paper-form-group">
+                                    <label class="paper-form-label">Target Batch</label>
+                                    <select class="paper-form-input form-select" required id="trainer-upload-batch">
+                                        <option value="Batch-A">Batch-A [Software Dev]</option>
+                                        <option value="Batch-D">Batch-D [AI Specialization]</option>
+                                    </select>
+                                </div>
+                                <div class="paper-form-group">
+                                    <label class="paper-form-label">Material Title</label>
+                                    <input type="text" class="paper-form-input" required placeholder="e.g., Deep Learning Architecture Slides" id="trainer-upload-title">
+                                </div>
+                                <div class="paper-form-group">
+                                    <label class="paper-form-label">Reference Material Link</label>
+                                    <input type="text" class="paper-form-input" required placeholder="https://github.com/forino/..." id="trainer-upload-url">
+                                </div>
+                                <button type="submit" class="btn btn-glowing">Publish to Batch Dashboard</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 7: Trainer Grades -->
+                <div class="portal-tab-content" id="tab-trainer-grades">
+                    <div class="glass-panel">
+                        <h2>Grading Command Queue</h2>
+                        <p>Review assignment submissions from students and assign grades in real-time.</p>
+                        
+                        <div class="table-responsive" style="margin-top:20px;">
+                            <table class="telemetry-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Name</th>
+                                        <th>Assignment Title</th>
+                                        <th>Submitted File</th>
+                                        <th>Status</th>
+                                        <th>Assign Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="trainer-grading-table-body">
+                                    <!-- Data loaded dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 8: College Analytics -->
+                <div class="portal-tab-content" id="tab-college-stats">
+                    <div class="college-stats-layout">
+                        <div class="glass-panel">
+                            <h2>Institution Enrollment Records</h2>
+                            <p>Overview of active student profiles, course performance, and attendance files.</p>
+                            
+                            <div class="table-responsive" style="margin-top:20px;">
+                                <table class="telemetry-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Student ID</th>
+                                            <th>Name</th>
+                                            <th>Program Track</th>
+                                            <th>Progress Marks</th>
+                                            <th>Attendance</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="college-students-table-body">
+                                        <!-- Loaded dynamically via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 9: Manager Approvals -->
+                <div class="portal-tab-content" id="tab-manager-approvals">
+                    <div class="glass-panel">
+                        <h2>Pending Approvals Queue</h2>
+                        <p>Review student application requests and approve their credentials access.</p>
+                        <!-- Approvals table exists under dashboard section, this can double for tracking batch registrations -->
+                        <div class="table-responsive" style="margin-top:20px;">
+                            <table class="telemetry-table">
+                                <thead>
+                                    <tr>
+                                        <th>Applicant ID</th>
+                                        <th>Name</th>
+                                        <th>Program Track</th>
+                                        <th>Fee Hash</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="manager-approvals-queue-body">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 10: Manager Batches -->
+                <div class="portal-tab-content" id="tab-manager-batches">
+                    <div class="glass-panel">
+                        <h2>Batch Setup Control</h2>
+                        <p>Instantiate a new batch cohort, allocate maximum seats, and assign a trainer.</p>
+                        
+                        <form id="manager-batch-form" class="paper-form" onsubmit="handleManagerCreateBatch(event)" style="margin-top:20px;">
+                            <div class="paper-form-group">
+                                <label class="paper-form-label">New Batch ID</label>
+                                <input type="text" class="paper-form-input" required placeholder="e.g. Batch-F" id="manager-batch-id">
+                            </div>
+                            <div class="paper-form-group">
+                                <label class="paper-form-label">Program Allocation</label>
+                                <select class="paper-form-input form-select" required id="manager-batch-program">
+                                    <option value="Software Development Internship">Software Development Internship</option>
+                                    <option value="Artificial Intelligence Course">Artificial Intelligence Course</option>
+                                    <option value="Full Stack Development Pathway">Full Stack Development Pathway</option>
+                                </select>
+                            </div>
+                            <div class="paper-form-group">
+                                <label class="paper-form-label">Assign Trainer</label>
+                                <select class="paper-form-input form-select" required id="manager-batch-trainer">
+                                    <option value="Dr. Anil Kumar">Dr. Anil Kumar (PhD AI)</option>
+                                    <option value="Prof. Priya Sen">Prof. Priya Sen (Senior Cloud Dev)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-glowing">Initialize Batch Cohort</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Tab 11: Director Telemetry -->
+                <div class="portal-tab-content" id="tab-director-telemetry">
+                    <div class="glass-panel">
+                        <h2>System Metrics and Database Health</h2>
+                        <p>Analyze server response, connection buffers, and vector storage caches.</p>
+                        
+                        <div class="dashboard-stats-row" style="margin-top:20px;">
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Database Buffer Pool</span>
+                                <div class="hud-huge-number">98.2%</div>
+                            </div>
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">Concurrent Threads</span>
+                                <div class="hud-huge-number">1,482</div>
+                            </div>
+                            <div class="stat-box-hud glass-panel">
+                                <span class="stat-hud-lbl">API Node Health</span>
+                                <div class="hud-huge-number" style="color:var(--accent);">OK</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 12: Director Security Audit -->
+                <div class="portal-tab-content" id="tab-director-audit">
+                    <div class="glass-panel">
+                        <h2>System Security Audit Logs</h2>
+                        <p>Audit events recorded by the platform authentication guards.</p>
+                        
+                        <div class="terminal-body" id="audit-logs-display" style="height:320px; overflow-y:auto; font-size:0.75rem; line-height:1.4; margin-top:20px;">
+                            <!-- Log data -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ==========================================
+         MOCK PAYMENT CHECKOUT DRAWER (Razorpay Mock)
+         ========================================== -->
+    <div id="payment-modal" class="modal-payment" aria-hidden="true" role="dialog">
+        <div class="payment-backdrop" id="payment-backdrop"></div>
+        <div class="payment-content glass-card">
+            <div class="payment-header">
+                <div class="payment-brand">
+                    <span>FORINO Checkout</span>
+                    <span class="pay-secured"><i data-lucide="shield"></i> Secured by Razorpay</span>
+                </div>
+                <button class="payment-close" id="payment-close">&times;</button>
+            </div>
+            
+            <div class="payment-body">
+                <div class="payment-details-row">
+                    <div>
+                        <span class="detail-label">Item Description</span>
+                        <strong id="pay-item-name">Software Development Internship</strong>
+                    </div>
+                    <div style="text-align:right;">
+                        <span class="detail-label">Total Amount</span>
+                        <strong id="pay-item-price" style="color:var(--primary);">₹5,899.00</strong>
+                        <span style="font-size:0.7rem; color:var(--text-dim); display:block;">(Incl. 18% GST)</span>
+                    </div>
+                </div>
+
+                <div class="payment-tabs">
+                    <button class="pay-tab active" onclick="switchPayMethod('upi')"><i data-lucide="smartphone"></i> UPI / QR</button>
+                    <button class="pay-tab" onclick="switchPayMethod('card')"><i data-lucide="credit-card"></i> Cards</button>
+                    <button class="pay-tab" onclick="switchPayMethod('net')"><i data-lucide="building-2"></i> Net Banking</button>
+                </div>
+
+                <!-- UPI Form -->
+                <div class="pay-method-panel active" id="pay-upi">
+                    <p style="font-size:0.85rem; text-align:center;">Scan this QR code using BHIM, GooglePay, PhonePe, or Paytm.</p>
+                    <div class="upi-qr-mock">
+                        <!-- Simulated QR Code -->
+                        <div class="qr-code-box">
+                            <i data-lucide="qr-code" style="width:120px; height:120px; color:var(--text-main);"></i>
+                        </div>
+                        <span class="upi-id-lbl">UPI ID: pay-forino@ybl</span>
+                    </div>
+                </div>
+
+                <!-- Card Form -->
+                <div class="pay-method-panel" id="pay-card">
+                    <form class="paper-form" onsubmit="return false;">
+                        <div class="paper-form-group">
+                            <label class="paper-form-label">Card Number</label>
+                            <input type="text" class="paper-form-input" placeholder="4111 2222 3333 4444" id="pay-card-num">
+                        </div>
+                        <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:20px;">
+                            <div class="paper-form-group">
+                                <label class="paper-form-label">Expiry (MM/YY)</label>
+                                <input type="text" class="paper-form-input" placeholder="12/28" id="pay-card-exp">
+                            </div>
+                            <div class="paper-form-group">
+                                <label class="paper-form-label">CVV</label>
+                                <input type="password" class="paper-form-input" placeholder="***" id="pay-card-cvv">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Net Banking Form -->
+                <div class="pay-method-panel" id="pay-net">
+                    <div class="paper-form-group">
+                        <label class="paper-form-label">Select Bank Node</label>
+                        <select class="paper-form-input form-select" id="pay-bank-select">
+                            <option value="SBI">State Bank of India</option>
+                            <option value="HDFC">HDFC Bank Node</option>
+                            <option value="ICICI">ICICI Bank Node</option>
+                            <option value="AXIS">Axis Bank Systems</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <button class="btn btn-glowing btn-block" style="width:100%; margin-top:20px;" onclick="processMockPayment()">
+                    Complete Payment <i data-lucide="lock"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Program Detail Modal -->
+    <div id="detail-modal" class="modal" aria-hidden="true" role="dialog">
+        <div class="modal-backdrop" id="detail-modal-backdrop"></div>
+        <div class="modal-content glass-card">
+            <button class="modal-close" id="detail-modal-close">&times;</button>
+            <div class="modal-header">
+                <h3 id="detail-modal-title" class="modal-title">Program Inspector</h3>
+            </div>
+            <div class="modal-body" id="detail-modal-body">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Simulated Razorpay GST Invoice Modal -->
+    <div id="invoice-modal" class="modal" aria-hidden="true" role="dialog">
+        <div class="modal-backdrop" id="invoice-modal-backdrop"></div>
+        <div class="invoice-content glass-card">
+            <div class="invoice-header">
+                <h3>GST SYSTEM INVOICE</h3>
+                <button class="modal-close" onclick="closeInvoiceModal()">&times;</button>
+            </div>
+            <div class="invoice-body" id="invoice-modal-body">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- App Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
